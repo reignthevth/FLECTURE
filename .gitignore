@@ -1,0 +1,6 @@
+widget/.gradle/
+widget/build/
+widget/app/build/
+widget/local.properties
+*.p12
+*.jks

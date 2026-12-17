@@ -1,0 +1,46 @@
+plugins {
+    id 'com.android.application'
+}
+
+// İmza anahtarı repoda durmaz: CI'da WIDGET_KS_B64 / WIDGET_KS_PASS secret'larından gelir.
+// Aynı anahtarla imzalandığı için yeni APK eskisinin üstüne kurulur.
+def ksFile = System.getenv('KS_FILE')
+def run = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int
+
+android {
+    namespace 'app.zweitversuch.widget'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'app.zweitversuch.widget'
+        minSdk 26
+        targetSdk 34
+        versionCode run
+        versionName "1.${run}"
+    }
+    signingConfigs {
+        release {
+            if (ksFile) {
+                storeFile file(ksFile)
+                storeType 'PKCS12'
+                storePassword System.getenv('KS_PASS')
+                keyAlias 'zv'
+                keyPassword System.getenv('KS_PASS')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig ksFile ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
