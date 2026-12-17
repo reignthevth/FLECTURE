@@ -1921,9 +1921,6 @@ function renderSyncBox(){
         '<span class="res">Seçmediğin taraf silinir. Emin değilsen önce aşağıdan yedek indir.</span>';
     }
     h += '<div class="row"><button class="xbtn" type="button" data-act="ghsync">Şimdi senkronla</button><button class="xbtn" type="button" data-act="ghoff">Bu cihazda bağlantıyı kaldır</button></div>';
-    /* Android: repo + token'ı ana ekran widget'ına (widget/ klasöründeki uygulama) geçirir; link telefonun dışına çıkmaz */
-    if (/Android/i.test(navigator.userAgent)) h += '<div class="row"><a class="xbtn" style="text-decoration:none" href="'+esc("intent://setup?o="+encodeURIComponent(GH.cfg.owner)+"&r="+encodeURIComponent(GH.cfg.repo)+"&t="+encodeURIComponent(GH.cfg.token)+"#Intent;scheme=zvwidget;package=app.zweitversuch.widget;end")+'">Android widget\'ına aktar</a>'+
-      '<span class="res">Widget uygulaması kuruluysa bu bağlantıyı ona geçirir. <a href="https://github.com/'+esc(GH.cfg.owner)+'/FLECTURE/releases/download/widget/zweitversuch-widget.apk">APK\'yı indir</a></span></div>';
   } else {
     h = '<div class="info"><span class="ibadge">i</span><span><b>'+(cloud ? "Şu an Claude bulutunda kayıtlı." : "Şu an sadece bu tarayıcıda kayıtlı.")+'</b>Telefon ve laptop aynı ilerlemeyi görsün diye GitHub\'daki private reponu bağla. Her cihazda bir kez yapılır. Token sadece bu tarayıcıda saklanır, kimseyle paylaşma.</span></div>'+
       '<div class="fields"><div class="f"><label for="gh-o">GitHub kullanıcı adı</label><input class="xin" id="gh-o" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="39"></div>'+

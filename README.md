@@ -12,13 +12,3 @@
 ## Güncelleme
 
 `main`'e push'lanan her değişiklik yaklaşık bir dakika içinde sitede olur (Pages, `main` dalının kökünü yayınlar). Telefonda eski hali görürsen sayfayı yenile.
-
-## Android widget (`widget/`)
-
-Ana ekranda FUB'da plana göre kaç gün önde / geride olduğunu gösteren küçük bir uygulama. Sitedeki "Durum" rozetleriyle aynı hesabı yapar; veriyi yine private `data.json`'dan okur.
-
-- **Kurulum:** telefonda [zweitversuch-widget.apk](../../releases/download/widget/zweitversuch-widget.apk) dosyasını indirip kur (tarayıcıya "bilinmeyen uygulama yükleme" izni gerekir).
-- **Bağlama:** telefonda siteyi aç › Genel › Senkron › **Android widget'ına aktar**. Repo ve token uygulamaya geçer; elle yazmak gerekmez.
-- **Ekleme:** uygulamada "Ana ekrana widget ekle" ya da ana ekrana uzun bas › Widget'lar › FLECTURE.
-- Widget 30 dakikada bir kendini yeniler (Android'in izin verdiği en kısa aralık). Sağ üstteki `↻`'ye dokununca hemen yeniler, başka bir yerine dokununca siteyi açar.
-- `widget/` altında bir şey değişince `.github/workflows/widget.yml` APK'yı yeniden derler ve aynı linke koyar. İmza anahtarı repoda değil, `WIDGET_KS_B64` / `WIDGET_KS_PASS` secret'larında durur.
